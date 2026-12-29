@@ -1,0 +1,42 @@
+body { width: 360px; font-size: 14px; line-height: 1.45; }
+header { display: flex; align-items: center; min-height: 56px; padding: 0 18px; background: var(--barra); color: #fff; }
+h1.marca { margin: 0; font-size: 20px; }
+
+#acceso, #app { display: flex; flex-direction: column; padding: 16px 18px 18px; margin: 0; }
+button { width: 100%; }
+#iniciar, #pausar, #finalizar { padding: 12px; font-size: 16px; }
+label { margin: 14px 0 4px; font-weight: 600; }
+select, input { width: 100%; }
+#acceso button { margin-top: 10px; }
+#aviso { margin: 8px 0 0; }
+
+#cuenta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 4px; color: var(--suave); font-size: 12px; }
+#cuenta span { overflow: hidden; text-overflow: ellipsis; }
+#cuenta button { width: auto; padding: 2px 8px; border-color: transparent; font-size: 12px; font-weight: 400; }
+#panel-web { margin: 0 0 14px; font-weight: 600; }
+
+.grabadora { text-align: center; padding: 16px 0 0; border-top: 1px solid var(--linea); }
+#estado { margin: 0; color: var(--suave); font-weight: 600; }
+#tiempo { display: inline-block; margin: 2px 0 14px; padding: 0 10px; font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+[data-fase="grabando"] #tiempo { background: var(--amarillo); color: var(--sobre-marca); }
+[data-fase="pausada"] #tiempo { outline: 2px dashed var(--suave); outline-offset: -2px; }
+[data-fase="grabando"] #estado { color: var(--peligro); }
+[data-fase="grabando"] #estado::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: var(--peligro); }
+.controles { display: flex; gap: 8px; }
+
+.nota { margin: 12px 0 14px; color: var(--suave); font-size: 12px; }
+#error { color: var(--peligro); font-weight: 600; }
+.accesos { display: flex; gap: 8px; margin-bottom: 14px; }
+.accesos button { font-size: 12px; padding: 7px; border-color: var(--linea); }
+
+#grabaciones { border-top: 1px solid var(--linea); padding-top: 12px; }
+summary { cursor: pointer; font-weight: 800; }
+#lista { list-style: none; max-height: 280px; margin: 8px 0 0; padding: 0; overflow-y: auto; }
+#lista > li { padding: 10px 0; border-top: 1px solid var(--linea); }
+#lista p { margin: 0 0 6px; }
+#lista button { width: auto; margin: 0 6px 6px 0; padding: 4px 10px; font-size: 12px; }
+#lista h3 { margin: 10px 0 4px; font-size: 14px; }
+#lista ul { margin: 0; padding-left: 18px; }
+
+body.pagina { width: auto; }
+body.pagina > h1, body.pagina > p { max-width: 520px; margin: 24px auto 0; padding: 0 20px; }

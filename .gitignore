@@ -1,0 +1,17 @@
+# Compilación y dependencias
+node_modules/
+dist/
+dist-web/
+
+# Configuración y secretos propios
+src/config.ts
+.env*
+
+# Copias, paquetes y archivos de trabajo
+*.zip
+*.tgz
+.DS_Store
+.claude/
+.impeccable/
+.playwright-cli/
+PRODUCT.md

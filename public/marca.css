@@ -1,0 +1,113 @@
+/* Talkscript: tinta azul y un rotulador por persona. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fuentes/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+1E00-1E9F, U+20A0-20AB, U+2113, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fuentes/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+:root {
+  color-scheme: light;
+  --tinta: #1b2a6b;
+  --tinta-fuerte: #111b47;
+  --texto: #141b3d;
+  --suave: #4f567d;
+  --fondo: #f7f8fc;
+  --blanco: #ffffff;
+  --linea: #d9dced;
+  --peligro: #a3152f;
+  --barra: #1b2a6b;
+  --sobre-tinta: #ffffff;
+  --sobre-marca: #141b3d;
+  --realce: #e8eaf6;
+  --amarillo: #ffe45c;
+  --menta: #8fe3c0;
+  --rosa: #ffb3c7;
+  --cielo: #a8d8ff;
+  --lila: #d6c6ff;
+  --naranja: #ffcc99;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 400 15px/1.55 "Schibsted Grotesk", system-ui, sans-serif; }
+::selection { background: var(--amarillo); color: var(--texto); }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+a { color: var(--tinta); text-underline-offset: 3px; }
+
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea {
+  border: 1px solid var(--linea); border-radius: 8px; padding: 9px 12px; background: var(--blanco); min-width: 0; caret-color: var(--tinta);
+}
+input[type="checkbox"] { accent-color: var(--tinta); width: 16px; height: 16px; padding: 0; }
+::placeholder { color: var(--suave); opacity: 1; }
+button {
+  border: 1.5px solid var(--tinta); border-radius: 8px; padding: 8px 16px; background: transparent; color: var(--tinta);
+  font-weight: 600; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out;
+}
+button:hover:not(:disabled) { background: var(--realce); }
+button.principal { background: var(--tinta); color: var(--sobre-tinta); }
+button.principal:hover:not(:disabled) { background: var(--tinta-fuerte); }
+button:disabled, select:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #4a63d8; outline-offset: 2px; }
+
+.marca { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
+.marca i { font-style: normal; background: var(--amarillo); color: var(--barra); padding: 0 5px; margin-right: 1px; }
+.vacio, small { color: var(--suave); }
+small { font-size: 13px; }
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --tinta: #aab8ff;
+  --tinta-fuerte: #c4ceff;
+  --sobre-tinta: #101638;
+  --texto: #e9ecfb;
+  --suave: #a7aed4;
+  --fondo: #0e1129;
+  --blanco: #181e45;
+  --linea: #2e3668;
+  --realce: #252d5e;
+  --peligro: #ff8b9d;
+}
+/* Sobre un rotulador, la letra es siempre oscura. */
+mark, .etiqueta, .ficha[style*="background:"], input[style*="background:"] { color: var(--sobre-marca); }
+
+.preferencias { display: inline-flex; gap: 6px; margin-left: auto; }
+
+/* Select propio: flecha dibujada y, donde el navegador lo permite, también la lista. */
+select {
+  appearance: none; cursor: pointer; padding: 8px 34px 8px 12px; border-radius: 8px; font-weight: 600;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 0; padding: 8px 12px; background-image: none; }
+  select::picker-icon { content: ""; width: 6px; height: 6px; margin-left: 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s ease-out; }
+  select:open::picker-icon { transform: translateY(1px) rotate(225deg); }
+  ::picker(select) { margin-block: 6px; padding: 6px; border: 1px solid var(--linea); border-radius: 12px; background: var(--blanco); color: var(--texto); box-shadow: 0 10px 28px #0b0f2e40; }
+  select option { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px; background: transparent; color: var(--texto); font-weight: 400; min-height: 0; cursor: pointer; }
+  select option:hover, select option:focus-visible { background: var(--realce); outline: none; }
+  select option:checked { font-weight: 700; }
+  select option::checkmark { content: ""; order: 1; margin-left: auto; width: 10px; height: 10px; border-radius: 3px; background: var(--amarillo); }
+  select option:not(:checked)::checkmark { visibility: hidden; }
+}
+
+/* Tema e idioma: un pulgar amarillo que se desliza entre las opciones. */
+.tema, .lengua { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 32px; padding: 3px; border: 1px solid #ffffff40; border-radius: 99px; background: #ffffff14; }
+.tema::before, .lengua::before { content: ""; position: absolute; top: 3px; left: 3px; width: 32px; height: 26px; border-radius: 99px; background: var(--amarillo); transition: transform .3s cubic-bezier(.19, 1, .22, 1); }
+:is(.tema, .lengua):has(label:nth-child(2) input:checked)::before { transform: translateX(32px); }
+.tema:has(label:nth-child(3) input:checked)::before { transform: translateX(64px); }
+:is(.tema, .lengua) label { position: relative; display: grid; place-items: center; height: 26px; margin: 0; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
+:is(.tema, .lengua) label:has(input:checked) { color: var(--sobre-marca); }
+:is(.tema, .lengua) input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+:is(.tema, .lengua) label:has(input:focus-visible) { outline: 2px solid var(--amarillo); outline-offset: 2px; border-radius: 99px; }
+.tema svg { width: 15px; height: 15px; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .tema::before, .lengua::before { transition: none; } }

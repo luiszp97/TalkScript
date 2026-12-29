@@ -1,0 +1,17 @@
+{
+  "name": "talkscript",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/preparar.mjs",
+    "precheck": "node scripts/preparar.mjs",
+    "build": "tsc && node scripts/copiar.mjs",
+    "check": "tsc --noEmit",
+    "web": "node scripts/web.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "typescript": "^7.1.2"
+  }
+}

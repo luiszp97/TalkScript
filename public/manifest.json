@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Talkscript",
+  "description": "Graba tus reuniones web y genera resumen y tareas.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "panel.html",
+    "default_title": "Talkscript",
+    "default_icon": {
+      "16": "iconos/icono-16.png",
+      "48": "iconos/icono-48.png",
+      "128": "iconos/icono-128.png"
+    }
+  },
+  "host_permissions": [
+    "https://api.assemblyai.com/*",
+    "https://llm-gateway.assemblyai.com/*",
+    "https://*.atlassian.net/*"
+  ],
+  "externally_connectable": {
+    "matches": [
+      "http://localhost/*"
+    ]
+  },
+  "icons": {
+    "16": "iconos/icono-16.png",
+    "48": "iconos/icono-48.png",
+    "128": "iconos/icono-128.png"
+  }
+}
