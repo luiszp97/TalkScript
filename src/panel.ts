@@ -150,7 +150,7 @@ function mostrarSesion(): void {
   $("correo").textContent = sesion?.email ?? "";
   $("panel-web").hidden = !sesion || !PANEL_URL;
   $("abrir-ajustes").parentElement!.hidden = !PANEL_URL;
-  $("panel-web").querySelector("a")!.href = `${PANEL_URL}/#ext=${chrome.runtime.id}`;
+  $("panel-web").querySelector("a")!.href = PANEL_URL;
   listaPintada = "";
 }
 
@@ -170,9 +170,9 @@ $<HTMLFormElement>("acceso").onsubmit = async (evento) => {
   }
 };
 
-// Las conexiones se gestionan en el panel web; el identificador le permite hablar con la extensión.
+// Las conexiones se gestionan en el panel web.
 function abrirConfiguracion(): void {
-  void chrome.tabs.create({ url: `${PANEL_URL}/#ext=${chrome.runtime.id}&ver=configuracion` });
+  void chrome.tabs.create({ url: `${PANEL_URL}/#ver=configuracion` });
 }
 $("abrir-ajustes").onclick = $("abrir-jira").onclick = abrirConfiguracion;
 

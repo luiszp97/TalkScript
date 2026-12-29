@@ -4,7 +4,7 @@ import { atenderPanel } from "./externo.js";
 import { leerGrabacion } from "./db.js";
 import { procesar } from "./procesar.js";
 import { sincronizar } from "./sincronizar.js";
-import { hayCuentas, sesionActual } from "./supabase.js";
+import { entrar, hayCuentas, salir, sesionActual } from "./supabase.js";
 import type { Estado, EstadoResumen, Idioma, Mensaje, OrdenPanel } from "./tipos.js";
 
 let grabadora: Grabadora | undefined;
@@ -101,14 +101,24 @@ async function resumen(orden: Extract<OrdenPanel, { tipo: `grabacion-${string}` 
   };
 }
 
-const esDelPanel = (m: Mensaje | OrdenPanel): m is OrdenPanel => /^(config|jira|grabacion)-/.test(m.tipo);
+// Entrar o salir en el panel hace lo mismo aquí, con una sesión propia de la extensión.
+async function sesion(orden: Extract<OrdenPanel, { tipo: `sesion-${string}` }>): Promise<void> {
+  if (orden.tipo === "sesion-entrar") await entrar(orden.email, orden.password);
+  else if (sesionActual()?.usuario === orden.usuario) salir();
+}
+
+function atenderOrden(orden: OrdenPanel): Promise<unknown> {
+  if (orden.tipo === "sesion-entrar" || orden.tipo === "sesion-salir") return sesion(orden);
+  if (orden.tipo === "grabacion-estado" || orden.tipo === "grabacion-resumir") return resumen(orden);
+  return atenderPanel(orden);
+}
+
+const esDelPanel = (m: Mensaje | OrdenPanel): m is OrdenPanel => /^(config|jira|grabacion|sesion)-/.test(m.tipo);
 
 chrome.runtime.onMessage.addListener((mensaje: (Mensaje | OrdenPanel) & { destino: string }, _remitente, responder) => {
   if (mensaje.destino !== "offscreen") return;
   if (esDelPanel(mensaje)) {
-    const respuesta =
-      mensaje.tipo === "grabacion-estado" || mensaje.tipo === "grabacion-resumir" ? resumen(mensaje) : atenderPanel(mensaje);
-    respuesta.then(
+    atenderOrden(mensaje).then(
       (datos) => responder({ ok: true, datos }),
       (error: Error) => responder({ ok: false, error: error.message }),
     );

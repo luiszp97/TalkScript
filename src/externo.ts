@@ -9,7 +9,7 @@ function configuracion(usuario: string): Configuracion {
   return { tieneClave: Boolean(assemblyai), modelo, automatico, jiraSitio: jira.sitio, jiraCorreo: jira.correo, tieneToken: Boolean(jira.token) };
 }
 
-export async function atenderPanel(orden: Exclude<OrdenPanel, { tipo: `grabacion-${string}` }>): Promise<unknown> {
+export async function atenderPanel(orden: Exclude<OrdenPanel, { tipo: `grabacion-${string}` | `sesion-${string}` }>): Promise<unknown> {
   const { usuario } = orden;
   switch (orden.tipo) {
     case "config-leer":

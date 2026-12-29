@@ -52,7 +52,7 @@ chrome.runtime.onMessage.addListener((mensaje: Mensaje, _remitente, responder) =
 // Solo se atiende al panel. Las claves nunca salen de la extensión.
 chrome.runtime.onMessageExternal.addListener((orden: OrdenPanel, remitente, responder) => {
   if (!PANEL_URL || remitente.origin !== new URL(PANEL_URL).origin) return;
-  if (!/^(config|jira|grabacion)-/.test(orden.tipo)) return;
+  if (!/^(config|jira|grabacion|sesion)-/.test(orden.tipo)) return;
   void (async () => {
     if (!(await chrome.offscreen.hasDocument())) await abrirFondo();
     return chrome.runtime.sendMessage({ ...orden, destino: "offscreen" });

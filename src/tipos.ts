@@ -56,6 +56,8 @@ export type Orden =
 
 // Lo que el panel web pide a la extensión.
 export type OrdenPanel = { usuario: string } & (
+  | { tipo: "sesion-entrar"; email: string; password: string }
+  | { tipo: "sesion-salir" }
   | { tipo: "config-leer" }
   | { tipo: "grabacion-estado"; id: string }
   | { tipo: "grabacion-resumir"; id: string }

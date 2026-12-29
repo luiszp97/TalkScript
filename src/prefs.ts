@@ -191,7 +191,7 @@ const INGLES: Record<string, string> = {
 
   // Errores
   "Abre la ventana de Talkscript desde la pestaña de la reunión y vuelve a grabar.": "Open the Talkscript window from the meeting tab and record again.",
-  "Abre este panel desde el enlace de la extensión Talkscript, en el mismo navegador.": "Open this panel from the link in the Talkscript extension, in the same browser.",
+  "Instala o recarga la extensión Talkscript en este navegador.": "Install or reload the Talkscript extension in this browser.",
   "La extensión no respondió. Recárgala y vuelve a abrir el panel.": "The extension did not respond. Reload it and open the panel again.",
   "Entra en la extensión con la misma cuenta del panel.": "Sign in to the extension with the same account as the panel.",
   "Esta reunión aún se está grabando.": "This meeting is still being recorded.",

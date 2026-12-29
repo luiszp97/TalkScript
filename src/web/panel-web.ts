@@ -562,12 +562,16 @@ $<HTMLFormElement>("acceso").onsubmit = async (evento) => {
     const password = $<HTMLInputElement>("password").value;
     const sesion = await (nueva ? registrar(email, password) : entrar(email, password));
     $("aviso").textContent = sesion ? "" : tr("Cuenta creada. Confirma tu correo y luego pulsa Entrar.");
+    // Sin la extensión instalada, el panel funciona igual.
+    if (sesion) await pedirExtension({ tipo: "sesion-entrar", usuario: sesion.usuario, email, password }).catch(() => {});
     await abrir();
   } catch (error) {
     $("aviso").textContent = tr((error as Error).message);
   }
 };
 $("salir").onclick = () => {
+  const usuario = sesionActual()?.usuario;
+  if (usuario) void pedirExtension({ tipo: "sesion-salir", usuario }).catch(() => {});
   salir();
   reuniones = [];
   elegida = undefined;
