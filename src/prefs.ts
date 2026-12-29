@@ -13,11 +13,10 @@ const INGLES: Record<string, string> = {
   "· vie 8 ene": "· Fri, Jan 8",
   "Confirmada, enviada a Jira": "Confirmed, sent to Jira",
   "Entra a tus reuniones": "Sign in to your meetings",
-  "Con la misma cuenta de la extensión.": "Use the same account as the extension.",
+  "La misma cuenta sirve aquí y en la extensión.": "The same account works here and in the extension.",
   "Correo": "Email",
   "Contraseña": "Password",
   "Entrar": "Sign in",
-  "¿Sin cuenta? Créala desde la extensión.": "No account? Create it from the extension.",
   "De la llamada a Jira": "From the call to Jira",
   "Graba desde la pestaña del Meet": "Record from the Meet tab",
   "Elige el idioma del resumen y pulsa Grabar. No entra ningún bot en la llamada. Avisa a los participantes de que grabas.":

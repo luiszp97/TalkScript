@@ -1,4 +1,4 @@
-import { entrar, salir, sesionActual } from "../supabase.js";
+import { entrar, registrar, salir, sesionActual } from "../supabase.js";
 import {
   borrar, cargarReuniones, comoEtiqueta, confirmarTareas, conNombres, crearTarea, descartarTarea, editarTarea,
   marcarTarea, nombrar, nombreDe, origen, participacion, type CambiosTarea, type Reunion, type Tarea,
@@ -557,8 +557,11 @@ $<HTMLFormElement>("acceso").onsubmit = async (evento) => {
   evento.preventDefault();
   $("aviso").textContent = tr("Un momento…");
   try {
-    await entrar($<HTMLInputElement>("email").value, $<HTMLInputElement>("password").value);
-    $("aviso").textContent = "";
+    const nueva = (evento.submitter as HTMLButtonElement).value === "registrar";
+    const email = $<HTMLInputElement>("email").value;
+    const password = $<HTMLInputElement>("password").value;
+    const sesion = await (nueva ? registrar(email, password) : entrar(email, password));
+    $("aviso").textContent = sesion ? "" : tr("Cuenta creada. Confirma tu correo y luego pulsa Entrar.");
     await abrir();
   } catch (error) {
     $("aviso").textContent = tr((error as Error).message);

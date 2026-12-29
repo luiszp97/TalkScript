@@ -156,3 +156,4 @@ select.duenio[style*="background"] { color: var(--sobre-marca); }
 select.duenio.duda { border: 1.5px dashed var(--suave); color: var(--suave); }
 .revisar select.duenio { width: 100%; }
 .encabezado .acciones { align-items: center; margin: 0; }
+#acceso button + button { margin-top: 4px; }
