@@ -27,6 +27,8 @@ El audio se guarda en el navegador y se envía a AssemblyAI solo para transcribi
 
 En local: `npm run web` y abre http://localhost:5180. Para publicarlo, sube la carpeta `dist-web` a cualquier alojamiento de archivos estáticos, pon su dirección en `PANEL_URL`, vuelve a compilar y recarga la extensión.
 
+Con Netlify conectado al repositorio (rama `main`), `netlify.toml` ya indica cómo compilar. Define en el sitio las variables `SUPABASE_URL`, `SUPABASE_CLAVE` (la publishable) y `PANEL_URL`.
+
 ## Claves de cada persona
 
 Se configuran en **Configuración**, en el panel (se abre desde la extensión):

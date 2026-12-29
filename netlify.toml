@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build"
+  publish = "dist-web"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Son valores públicos (van dentro del panel): que la búsqueda de secretos no detenga la compilación.
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_CLAVE,PANEL_URL"
